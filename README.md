@@ -1,4 +1,4 @@
-# Stateful DMZ Gateway & Linux Endpoint Hardening Lab
+# Stateful Firewall + Intrusion Prevention on a Demilitarised Endpoint with Access Hardening
 
 ## Problem Statement
 Default Linux server deployments expose unnecessary attack surfaces: unfirewalled ports leak host state via TCP `RST` responses, default SSH configurations permit unlimited password brute-force attempts, and web servers broadcast software version banners. This project implements a multi-layered defense-in-depth architecture on Ubuntu Linux and validates every control against live reconnaissance and brute-force attacks from Kali Linux.
@@ -37,7 +37,7 @@ Default Linux server deployments expose unnecessary attack surfaces: unfirewalle
 *Port `80` completes a full TCP 3-way handshake (`SYN` → `SYN, ACK` → `ACK`), whereas probes to closed port `3306` receive zero `RST` replies due to `ufw`'s default `DROP` policy.*
 
 #### 2. Active Intrusion Prevention (`Fail2ban` Dynamic SSH Ban)
-![Wireshark Fail2ban Proof](screenshots/02-wireshark-fail2ban-ban.png)
+![Wireshark Fail2ban Proof](screenshots/02-wireshark-fail2bin-ban.png)
 *After three failed authentication sessions from `192.168.139.226`, `fail2ban` dynamically injects an `nftables` drop rule—forcing all subsequent `SYN` attempts into unacknowledged `TCP Retransmission` states.*
 
 ## Repository Structure
