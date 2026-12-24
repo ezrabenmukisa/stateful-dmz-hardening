@@ -1,0 +1,9 @@
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 80/tcp                     ALLOW IN    Anywhere                   # Allow Public DMZ HTTP
+[ 2] 22/tcp                     LIMIT IN    Anywhere                   # Rate-Limit Admin SSH
+[ 3] 80/tcp (v6)                ALLOW IN    Anywhere (v6)              # Allow Public DMZ HTTP
+[ 4] 22/tcp (v6)                LIMIT IN    Anywhere (v6)              # Rate-Limit Admin SSH
+
