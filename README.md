@@ -1,4 +1,4 @@
-# Stateful Firewall + Intrusion Prevention on a Demilitarised Endpoint with Access Hardening
+# Stateful Firewall & IPS Hardening on a DMZ host
 
 ## Problem Statement
 Default Linux server deployments expose unnecessary attack surfaces: unfirewalled ports leak host state via TCP `RST` responses, default SSH configurations permit unlimited password brute-force attempts, and web servers broadcast software version banners. This project implements a multi-layered defense-in-depth architecture on Ubuntu Linux and validates every control against live reconnaissance and brute-force attacks from Kali Linux.
